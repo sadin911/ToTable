@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Extension Test Harness</title>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        button#add-table-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Extension Logic Test</h1>
+    <p>This page simulates the Gemini DOM environment to test the extension's content script.</p>
+
+    <div class="section">
+        <h2>Test Case 1: Simple Table</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Alice (อลีส)</td>
+                    <td>Engineer (วิศวกร)</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Bob</td>
+                    <td>Designer</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Test Case 2: Complex Table (Rowspan/Colspan)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Region</th>
+                    <th>Country</th>
+                    <th>Metric</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="3">North America</td>
+                    <td>USA</td>
+                    <td>Population</td>
+                    <td>331M</td>
+                </tr>
+                <tr>
+                    <td rowspan="2">Canada</td>
+                    <td>Population</td>
+                    <td>38M</td>
+                </tr>
+                <tr>
+                    <td>Area</td>
+                    <td colspan="1">Large</td>
+                    <!-- Intentional simple colspan logic check -->
+                </tr>
+                <tr>
+                    <td rowspan="2">Europe</td>
+                    <td colspan="2">Germany (Merged Info)</td>
+                    <td>83M</td>
+                </tr>
+                <tr>
+                    <td>France</td>
+                    <td>Population</td>
+                    <td>67M</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Test Case 3: Dynamic Injection (MutationObserver)</h2>
+        <button id="add-table-btn">Simulate Gemini Generating Response</button>
+        <div id="dynamic-container"></div>
+    </div>
+
+    <!-- Script to simulate dynamic content -->
+    <script>
+        document.getElementById('add-table-btn').addEventListener('click', () => {
+            const container = document.getElementById('dynamic-container');
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = `
+                <h3>Dynamically Generated Table</h3>
+                <table>
+                    <thead><tr><th>Item</th><th>Cost</th></tr></thead>
+                    <tbody>
+                        <tr><td>Apple</td><td>$1.00</td></tr>
+                        <tr><td>Banana</td><td>$0.50</td></tr>
+                    </tbody>
+                </table>
+            `;
+            container.appendChild(wrapper);
+        });
+    </script>
+
+    <!-- Load the content script -->
+    <script src="../content.js"></script>
+</body>
+
+</html>

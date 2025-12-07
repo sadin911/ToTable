@@ -1,0 +1,28 @@
+.gemini-csv-export-btn {
+  background-color: #1a73e8; /* Google Blue - often fits well */
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 16px; /* Pill shape */
+  cursor: pointer;
+  margin-bottom: 8px; /* Space between button and table */
+  transition: background-color 0.2s;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.gemini-csv-export-btn:hover {
+  background-color: #1557b0; /* Darker blue on hover */
+}
+
+/* Ensure container positioning context */
+.gemini-table-container-wrapper {
+  position: relative;
+  display: block;
+  margin-bottom: 1em;
+}

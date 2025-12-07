@@ -1,0 +1,19 @@
+{
+    "manifest_version": 3,
+    "name": "Gemini Table to CSV",
+    "version": "1.0",
+    "description": "Exports Gemini chat tables to CSV",
+    "content_scripts": [
+        {
+            "matches": [
+                "https://gemini.google.com/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "css": [
+                "styles.css"
+            ]
+        }
+    ]
+}
